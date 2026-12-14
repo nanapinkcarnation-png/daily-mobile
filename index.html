@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DAILY" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" id="metaThemeColor" content="#F6F4F0" />
+  <title>DAILY · 极简打卡</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
+</head>
+<body>
+  <div class="device-stage" id="deviceStage" data-theme="frost">
+    <div class="phone-frame" id="appRoot" data-theme="frost" data-all-done="false">
+      <!-- Desktop preview top island pill (hidden on real mobile devices) -->
+      <div class="preview-island" aria-hidden="true"></div>
+
+      <!-- Top restrained ambient sunset orb (quietly shifts to matte sage when all done) -->
+      <div class="ambient-orb" id="ambientOrb" aria-hidden="true"></div>
+
+      <div class="app-shell">
+        <header class="app-header">
+          <div class="brand-col">
+            <div class="eyebrow">
+              <span class="eyebrow-dot" id="eyebrowDot"></span>
+              <span>DAILY</span>
+              <span class="status-pill hidden" id="demoBadge">演示</span>
+              <span class="status-pill hidden" id="privacyBadge">隐私</span>
+            </div>
+            <div class="date-stack" id="dateStack">
+              <span class="date-weekday" id="dateWeekday">Sun</span>
+              <span class="date-day" id="dateDay">13th</span>
+            </div>
+          </div>
+
+          <div class="header-tools" role="toolbar" aria-label="快捷工具">
+            <button class="icon-btn" id="btnViewMode" type="button" aria-label="切换名片叠卡与列表视图" title="切换视图"></button>
+            <button class="icon-btn" id="btnPrivacy" type="button" aria-label="切换隐私遮罩" title="隐藏备注">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="btnTheme" type="button" aria-label="切换浅色磨砂与暗黑曜石主题" title="切换主题"></button>
+            <button class="icon-btn" id="btnSettings" type="button" aria-label="打开设置与备份" title="设置与备份">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <line x1="4" y1="8" x2="20" y2="8"/>
+                <line x1="4" y1="16" x2="20" y2="16"/>
+                <circle cx="9" cy="8" r="2"/>
+                <circle cx="15" cy="16" r="2"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="progress-section" aria-label="今日打卡进度">
+          <div class="progress-meta">
+            <span class="streak-text" id="streakText">连签 0 天</span>
+            <span class="count-text" id="countText"><strong>0</strong> / 0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+        </section>
+
+        <main class="cards-viewport" id="cardsViewport" aria-live="polite"></main>
+
+        <footer class="app-footer">
+          <div class="duo-cta">
+            <button class="pill-main" id="btnAddSite" type="button">
+              <span>+ 添加站点 / App</span>
+            </button>
+            <button class="pill-circle" id="btnNextUnchecked" type="button" aria-label="打开下一个未签站点" title="去下一个未签站点">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"/>
+                <polyline points="8 7 17 7 17 16"/>
+              </svg>
+            </button>
+          </div>
+
+          <button class="week-strip" id="weekStrip" type="button" aria-label="查看近 4 周打卡热力图"></button>
+        </footer>
+      </div>
+
+      <!-- Native-feeling Bottom Sheet -->
+      <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true"></div>
+      <section class="bottom-sheet" id="bottomSheet" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="sheet-handle-zone" id="sheetHandleZone">
+          <div class="sheet-grabber"></div>
+        </div>
+        <div class="sheet-body" id="sheetBody"></div>
+      </section>
+
+      <!-- Subtle Toast -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <!-- Hidden iOS 17.4+/18+ Safari Native Taptic Engine Switch -->
+      <div class="haptic-sink" aria-hidden="true">
+        <input type="checkbox" id="iosHapticSwitch" switch tabindex="-1" />
+        <label for="iosHapticSwitch" id="iosHapticLabel"></label>
+      </div>
+
+      <!-- Hidden File Input for JSON Backup Restore -->
+      <input type="file" id="importFileInput" accept=".json,application/json" class="sr-file-input" />
+    </div>
+  </div>
+
+  <script src="./app.js?v=3"></script>
+</body>
+</html>
