@@ -1,45 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <!-- Matte Obsidian Base -->
-    <radialGradient id="bgGrad" cx="42%" cy="28%" r="80%">
-      <stop offset="0%" stop-color="#1A191F"/>
-      <stop offset="58%" stop-color="#111115"/>
-      <stop offset="100%" stop-color="#09090C"/>
+    <!-- Warm Frost Milk-White Ceramic Base -->
+    <radialGradient id="bgGrad" cx="38%" cy="24%" r="84%">
+      <stop offset="0%" stop-color="#FCFBF8"/>
+      <stop offset="56%" stop-color="#F5F1EA"/>
+      <stop offset="100%" stop-color="#ECE6DC"/>
     </radialGradient>
 
-    <!-- Solid Muted Coral-Apricot Orange Block (Matches Heatmap lv3: rgba(250,75,10,0.62) on Light Frost) -->
+    <!-- Solid Muted Coral-Apricot Orange Block (Approved Heatmap lv3 on Light) -->
     <linearGradient id="orangeBlock" x1="16%" y1="12%" x2="86%" y2="88%">
       <stop offset="0%" stop-color="#FA9872"/>
       <stop offset="50%" stop-color="#F5885F"/>
       <stop offset="100%" stop-color="#E4744C"/>
     </linearGradient>
 
-    <!-- Subtle Top-Left Edge Highlight for Tactile Matte Ceramic Feel -->
+    <!-- Delicate Top-Left Edge Highlight -->
     <linearGradient id="blockRim" x1="10%" y1="8%" x2="75%" y2="92%">
-      <stop offset="0%" stop-color="#FFD0BC" stop-opacity="0.45"/>
-      <stop offset="42%" stop-color="#FA9872" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#6B2D16" stop-opacity="0.22"/>
+      <stop offset="0%" stop-color="#FFE0D1" stop-opacity="0.58"/>
+      <stop offset="44%" stop-color="#FA9872" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#9A4222" stop-opacity="0.16"/>
     </linearGradient>
 
-    <!-- Matte Sage Green Dot -->
+    <!-- Matte Sage Green Dot (Tuned for Crisp Contrast on Warm Milk-White) -->
     <radialGradient id="sageBead" cx="36%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#A6C8B3"/>
-      <stop offset="55%" stop-color="#7FA38D"/>
-      <stop offset="100%" stop-color="#5D7E6A"/>
+      <stop offset="0%" stop-color="#94B8A2"/>
+      <stop offset="55%" stop-color="#6E8F7B"/>
+      <stop offset="100%" stop-color="#53725F"/>
     </radialGradient>
 
-    <!-- Soft Ground Shadow for the Monolith -->
+    <!-- Soft Warm Paper Shadow for the Monolith -->
     <filter id="blockShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.48"/>
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#783C1E" flood-opacity="0.15"/>
     </filter>
 
-    <!-- Soft Ambient Glow Under the Sage Dot -->
-    <filter id="sageHalo" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="10"/>
+    <!-- Soft Shadow Under the Sage Dot -->
+    <filter id="sageShadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#4A6856" flood-opacity="0.22"/>
     </filter>
   </defs>
 
-  <!-- Obsidian Matte Background -->
+  <!-- Warm Milk-White Background -->
   <rect width="512" height="512" fill="url(#bgGrad)"/>
 
   <!-- Solid Sculptural D-Shape Color Block -->
@@ -57,9 +57,6 @@
     stroke-width="2"
   />
 
-  <!-- Soft Sage Ambient Halo -->
-  <circle cx="378" cy="376" r="24" fill="#7FA38D" fill-opacity="0.26" filter="url(#sageHalo)"/>
-
   <!-- Small Matte Sage Green Dot Nestled in Bottom-Right Pocket (Baseline Flush at y=400) -->
-  <circle cx="378" cy="376" r="24" fill="url(#sageBead)"/>
+  <circle cx="378" cy="376" r="24" fill="url(#sageBead)" filter="url(#sageShadow)"/>
 </svg>
